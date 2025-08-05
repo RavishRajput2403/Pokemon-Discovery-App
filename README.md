@@ -1,6 +1,6 @@
 A sleek, modern web application for discovering Pokémon and building your personal collection, built with React and featuring a futuristic "glassmorphism" UI.
 
-**Live Demo Link:** [text](https://dexxpoke.netlify.app/)
+Check out the live demo here: [DexxPoke Live](https://dexxpoke.netlify.app/)
 
 ## About The Project
 

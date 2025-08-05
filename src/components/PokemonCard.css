@@ -1,0 +1,166 @@
+.pokemon-card {
+      background: rgba(40, 42, 54, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+
+      border-radius: var(--card-border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: var(--card-padding);
+      text-align: center;
+      text-transform: capitalize;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pokemon-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 25px var(--glow-color);
+}
+
+.pokemon-image-wrapper {
+      position: relative;
+      margin-bottom: 1rem;
+}
+
+.pokemon-image {
+      width: 120px;
+      height: 120px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+      transition: transform 0.3s ease;
+}
+
+.pokemon-card:hover .pokemon-image {
+      transform: scale(1.1);
+}
+
+.pokemon-card .pokemon-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+      opacity: 0;
+      transform: translateX(-100%);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      z-index: 1;
+}
+
+.pokemon-card:hover .pokemon-image-wrapper::before {
+      opacity: 1;
+      transform: translateX(100%);
+}
+
+.pokemon-name {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-color);
+}
+
+.pokemon-types {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+}
+
+.type-badge {
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.pokemon-stats {
+      text-align: left;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+}
+
+.stat-item {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      align-items: center;
+      gap: 0.5rem;
+}
+
+.stat-name {
+      font-weight: 600;
+      color: var(--subtle-text-color);
+}
+
+.stat-bar {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.3);
+      border-radius: 5px;
+      overflow: hidden;
+      height: 10px;
+}
+
+.stat-bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--accent-color), var(--subtle-text-color));
+      transition: width 0.5s ease-in-out;
+}
+
+
+.add-button {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 36px;
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--accent-color);
+      transition: background-color 0.2s, transform 0.2s;
+}
+
+.add-button:hover {
+      background-color: #fff;
+      color: var(--accent-color);
+      transform: scale(1.1);
+}
+
+.remove-button {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 2.2rem;
+      font-weight: 300;
+      cursor: pointer;
+      box-shadow: 0 0 10px #e74c3c;
+      transition: background-color 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 4px;
+}
+
+.remove-button:hover {
+      background-color: #c0392b;
+      transform: scale(1.1);
+}
